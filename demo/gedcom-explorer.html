@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корни • GEDCOM Explorer</title>
+<style>
+:root {color-scheme:dark; --bg:#10161d;--panel:#17212a;--panel-2:#1d2b35;--outline:#31404b;--text:#f1f5f1;--muted:#a1b2b9;--subtle:#6f8690;--green:#c3edbf;--green-dark:#29483a;--rose:#e6baa9;--lav:#d6c7f1;--warn:#f1d6a1;--card:#1b2831; --shadow:rgba(0,0,0,.23)}
+*{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden;font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg)}button,input,select{font:inherit} button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.app{height:100dvh;width:100vw;display:grid;grid-template-columns:318px minmax(0,1fr)}.sidebar{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid #31424a;z-index:10}.brand{display:flex;align-items:center;gap:13px;padding:23px 24px 19px}.logo{display:grid;place-items:center;width:43px;height:43px;border:1px solid #647b69;border-radius:14px;background:#254137;color:var(--green)}.logo svg{width:26px;height:26px}.brand-name{font-size:21px;font-weight:720;letter-spacing:-.6px;line-height:1.1}.brand-sub{font-size:10px;letter-spacing:1.4px;color:#aabbb6;font-weight:700;margin-top:5px}.side-body{overflow:auto;padding:0 17px 16px;flex:1;scrollbar-color:#435662 transparent;scrollbar-width:thin}.side-body::-webkit-scrollbar{width:7px}.side-body::-webkit-scrollbar-thumb{background:#455660;border-radius:6px}
+.import-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid #7b9c83;background:#bde8b7;color:#213928;border-radius:11px;padding:11px 16px;font-weight:740;transition:background .18s}.import-btn:hover{background:#d4f6ce}.svgicon{width:17px;height:17px;flex:0 0 auto}.file-name{font-size:11px;color:var(--muted);margin:10px 2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 23px}.stat{border:1px solid var(--outline);background:#1b2932;border-radius:10px;padding:10px 8px;text-align:center}.stat b{display:block;font-size:19px;font-weight:720;color:#e9f1e9;line-height:1.2}.stat span{display:block;font-size:10px;color:var(--muted);margin-top:4px}.section-label{font-size:10px;letter-spacing:1.5px;font-weight:750;color:#8fa5ad;text-transform:uppercase;margin:21px 3px 9px}.search-wrap{display:flex;align-items:center;gap:8px;border:1px solid var(--outline);background:#0f1921;border-radius:10px;padding:0 12px;transition:border-color .15s}.search-wrap:focus-within{border-color:#7ca98a}.search-wrap svg{width:16px;height:16px;color:#90a2a9;flex-shrink:0}.search-wrap input{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:11px 0;font-size:13px;min-width:0}.search-wrap input::placeholder{color:#738991}.search-results{margin-top:8px;max-height:205px;overflow:auto}.result,.branch-item,.relation{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:0;color:#e6ede9;background:transparent;border-radius:9px;padding:8px 9px}.result:hover,.branch-item:hover,.relation:hover{background:#293c45}.result .initial,.relation .initial{display:grid;place-items:center;flex:0 0 auto;width:29px;height:29px;background:#33434e;border-radius:9px;color:var(--green);font-size:12px;font-weight:740}.result .result-text,.relation .relation-text{display:block;min-width:0;flex:1;overflow:hidden}.result .result-text b,.relation .relation-text b{display:block;font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.result .result-text small,.relation .relation-text small{display:block;color:var(--subtle);font-size:10px}.empty-results{color:var(--muted);font-size:12px;padding:8px}.branch-list{display:grid;gap:5px}.branch-item{border:1px solid transparent;padding:10px}.branch-item.active{background:#263d38;border-color:#527863}.branch-dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:0 0 auto}.branch-item:not(.active) .branch-dot{background:#728593}.branch-main{font-size:12px;font-weight:670;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.branch-count{font-size:11px;color:var(--muted)}.branch-all{display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--muted);margin-top:9px;padding:5px 8px;font-size:12px}.branch-all input{accent-color:#a4d9a3}
+.profile{margin-top:15px}.profile-head{background:linear-gradient(130deg,#2b413d,#22333b);border:1px solid #4a625d;border-radius:13px;padding:15px 15px 13px}.profile-head .eyebrow{font-size:10px;letter-spacing:1.1px;color:#b8d4c0;text-transform:uppercase;font-weight:740}.profile-head h2{font-weight:700;letter-spacing:-.35px;font-size:18px;line-height:1.25;margin:6px 0 8px;overflow-wrap:anywhere}.profile-head p{margin:0;color:#b5cdc3;font-size:12px}.profile-row{display:flex;gap:8px;margin-top:10px}.profile-flag{border-radius:5px;background:#415a51;color:#d6e9da;font-size:10px;padding:3px 7px}.detail-section{margin-top:13px}.detail-label{color:#8da6ad;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:720;margin:12px 3px 4px}.relation{padding:5px 4px}.relation .initial{background:#283e40}.notes{white-space:pre-wrap;border-left:3px solid #c7a875;background:#3a342b;border-radius:0 8px 8px 0;padding:10px 12px;color:#f0dcb9;font-size:12px;margin:6px 0}.sidebar-foot{border-top:1px solid var(--outline);padding:11px 18px 13px;color:#8ba0a7;font-size:11px}.sidebar-foot b{color:#c8e5c5;font-weight:650}
+.main{min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;background:#10171e}.topbar{z-index:4;display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid #2b3a43;padding:15px 23px;background:#121d25;min-height:78px}.heading{min-width:0}.heading .kicker{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#a1cda9}.heading h1{font-size:22px;font-weight:720;letter-spacing:-.7px;line-height:1.15;margin:4px 0 0;max-width:460px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top-actions{display:flex;gap:6px;align-items:center}.pill{padding:8px 10px;color:#c5d2d4;background:transparent;border:1px solid #34444d;border-radius:9px;font-size:12px;font-weight:650}.pill:hover{background:#253640}.pill.active{background:#314b40;color:#d4f4ca;border-color:#658b72}.split{width:1px;background:#3a4b52;height:27px;margin:0 5px}.top-select{display:none}
+.stage{position:relative;min-height:0;flex:1;overflow:hidden;cursor:grab;touch-action:none;background-image:radial-gradient(circle at 1px 1px,rgba(126,156,159,.12) 1px,transparent 0);background-size:23px 23px}.stage.dragging{cursor:grabbing}.world{position:absolute;top:0;left:0;transform-origin:0 0}.links{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}.links path{fill:none;stroke:#6e8990;stroke-width:1.8;stroke-linejoin:round;opacity:.7}.links path.marriage{stroke:#bda9ca;stroke-width:2.15;opacity:.75}.links path.emphasis{stroke:#a9e2ac;stroke-width:3.1;opacity:1}.person-card{position:absolute;width:188px;height:103px;border:1px solid #3b525b;border-radius:13px;background:var(--card);box-shadow:0 8px 16px var(--shadow);padding:11px 12px;display:flex;flex-direction:column;user-select:none;cursor:pointer;overflow:hidden;transition:border-color .14s,background .14s,box-shadow .14s}.person-card:hover{border-color:#92b99d;background:#273941}.person-card.selected{border-color:#b6e4b5;background:#2d473c;box-shadow:0 0 0 2px rgba(188,232,185,.23),0 10px 20px var(--shadow)}.person-card.ghost{opacity:.65}.card-line{display:flex;align-items:center;justify-content:space-between;gap:8px;height:18px}.sex-pill{font-size:10px;font-weight:720;letter-spacing:.2px;color:#c1dce4}.sex-pill.f{color:#e0bbd7}.sex-pill.u{color:#d9d4b8}.person-ref{font-size:10px;color:#788f96}.card-name{font-size:13px;line-height:1.25;color:#f5f6f1;font-weight:680;letter-spacing:-.1px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.card-dates{font-size:10.5px;color:#a7bdc0;margin-top:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.person-card.selected .card-dates{color:#cbe6d2}.node-dot{position:absolute;bottom:-4px;left:calc(50% - 4px);width:8px;height:8px;border:1px solid #58796b;background:#94c59b;border-radius:50%;pointer-events:none}
+.stage-bottom{position:absolute;bottom:20px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;z-index:3}.bottom-note{background:rgba(19,29,37,.85);backdrop-filter:blur(10px);border:1px solid #32434d;padding:9px 13px;border-radius:9px;color:#9cb0b9;font-size:11px;pointer-events:auto;max-width:350px}.toolbar{display:flex;align-items:center;gap:5px;padding:5px;background:#202e37d9;backdrop-filter:blur(10px);border:1px solid #40515c;box-shadow:0 10px 30px #0004;border-radius:12px;pointer-events:auto}.tool{height:35px;min-width:35px;border:0;border-radius:8px;background:transparent;color:#ddeae6;font-size:19px;display:grid;place-items:center}.tool:hover{background:#405962}.tool:disabled{opacity:.4;cursor:not-allowed}.zoom-value{font-size:11px;color:#a6bdc0;padding:0 5px;min-width:42px;text-align:center}.tool-fit{padding:0 10px;font-size:11px;font-weight:750;letter-spacing:.2px}.no-data{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;padding:30px}.welcome{max-width:390px;text-align:center;border:1px solid #42584f;background:#20312f;border-radius:19px;padding:29px}.welcome .wel-icon{font-size:47px}.welcome h2{font-size:24px;letter-spacing:-.5px;margin:13px 0 5px}.welcome p{color:#b5cac2;margin:0 0 20px}.drop-overlay{display:none;position:absolute;z-index:100;inset:15px;background:#14261fee;border:2px dashed #b5e5bc;border-radius:18px;justify-content:center;align-items:center;font-size:24px;font-weight:720;color:#d4f6d8;pointer-events:none}.drop-overlay.visible{display:flex}.toast{position:absolute;z-index:101;top:88px;right:20px;padding:11px 14px;border-radius:9px;background:#402d30;color:#ffddd6;border:1px solid #a96e6e;box-shadow:0 10px 30px #0007;max-width:400px;display:none}.toast.visible{display:block}
+@media(max-width:1040px){.app{grid-template-columns:270px minmax(0,1fr)}.brand{padding:18px}.side-body{padding:0 12px 12px}.pill{padding:7px}.topbar{padding:14px}.heading h1{font-size:17px}.top-actions{flex-wrap:wrap;justify-content:flex-end}.bottom-note{display:none}}
+@media(max-width:660px){.app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.sidebar{max-height:34dvh;min-height:0}.brand{padding:9px 14px}.brand .logo{width:32px;height:32px}.brand-name{font-size:16px}.brand-sub{display:none}.side-body{padding:0 14px 10px}.stat-row,.branch-list,.section-label,.profile,.branch-all{display:none}.import-btn{padding:7px}.sidebar-foot{display:none}.file-name{display:none}.search-wrap{margin:8px 0}.search-results{max-height:100px}.topbar{min-height:65px}.heading .kicker{display:none}.heading h1{font-size:15px}.top-actions{display:none}.top-select{display:block;background:#263d38;border:1px solid #62856e;color:#dff8de;border-radius:8px;padding:8px;font-size:12px}.stage-bottom{bottom:9px;right:9px;left:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 29V10M16 17 8 9M16 22 25 13M8 10 4 6M8 10 11 5M25 13 29 8M16 11 21 5"/><circle cx="16" cy="6" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="4" r="2"/><circle cx="22" cy="4" r="2"/><circle cx="29" cy="7" r="2"/></svg></div>
+      <div><div class="brand-name">Корни</div><div class="brand-sub">GEDCOM EXPLORER · OFFLINE</div></div>
+    </div>
+    <div class="side-body">
+      <button class="import-btn" id="openFile"><svg class="svgicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V3m0 0-4 4m4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Открыть GEDCOM-файл</button>
+      <input type="file" accept=".ged,.gedcom,text/plain" id="fileInput" hidden>
+      <div class="file-name" id="fileName">Файл не открыт</div>
+      <div class="stat-row"><div class="stat"><b id="statPeople">0</b><span>человек</span></div><div class="stat"><b id="statFamilies">0</b><span>семей</span></div><div class="stat"><b id="statBranches">0</b><span>ветвей</span></div></div>
+      <div class="section-label">Поиск по древу</div>
+      <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Имя, фамилия, год…" autocomplete="off"></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="section-label">Независимые ветви</div>
+      <div class="branch-list" id="branchList"></div>
+      <label class="branch-all"><input id="showAll" type="checkbox"> Показать все ветви вместе</label>
+      <div class="section-label">Карточка человека</div>
+      <div class="profile" id="profile"><div style="padding:10px 4px;color:#879fa8;font-size:12px">Выбери человека на схеме</div></div>
+    </div>
+    <div class="sidebar-foot">Все данные <b>остаются на твоём ПК</b>. Никаких загрузок на сервер.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="heading"><div class="kicker">ГЕНЕАЛОГИЧЕСКАЯ КАРТА</div><h1 id="viewTitle">Семейное древо</h1></div>
+      <div class="top-actions" id="viewButtons">
+        <button class="pill active" data-mode="branch">Ветвь</button>
+        <button class="pill" data-mode="near">Близкие</button>
+        <button class="pill" data-mode="ancestors">Предки</button>
+        <button class="pill" data-mode="descendants">Потомки</button>
+        <span class="split"></span>
+        <button class="pill" id="focusButton" title="Перейти к выбранному человеку">К человеку ◎</button>
+      </div>
+      <select id="modeSelect" class="top-select" aria-label="Режим просмотра"><option value="branch">Ветвь</option><option value="near">Близкие</option><option value="ancestors">Предки</option><option value="descendants">Потомки</option></select>
+    </header>
+    <div class="stage" id="stage">
+      <div class="world" id="world"><svg class="links" id="links"></svg><div id="cards"></div></div>
+      <div class="no-data" id="welcome"><div class="welcome"><div class="wel-icon">🌳</div><h2>Твоя история, целиком</h2><p>Открой файл .ged или перетащи его сюда. Всё работает локально, даже без интернета.</p><button class="import-btn" id="welcomeOpen">Выбрать GEDCOM</button></div></div>
+      <div class="stage-bottom"><div class="bottom-note" id="hint">Колёсико — масштаб · Перетаскивание — перемещение · Клик — карточка</div><div class="toolbar"><button class="tool" id="zoomOut" title="Уменьшить">−</button><span class="zoom-value" id="zoomLabel">100%</span><button class="tool" id="zoomIn" title="Увеличить">+</button><button class="tool tool-fit" id="fitButton" title="Показать всю схему">Вместить</button></div></div>
+      <div class="drop-overlay" id="dropOverlay">Отпусти GEDCOM-файл здесь</div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </main>
+</div>
+<script>
+'use strict';
+// PowerShell launcher replaces only the marker below. This file is also usable by itself.
+const EMBEDDED_GEDCOM_BASE64 = '__GEDCOM_BASE64__';
+const EMBEDDED_FILENAME_BASE64 = '__GEDCOM_FILENAME_B64__';
+const $ = id => document.getElementById(id);
+const W=188,H=103,H_GAP=26, ROW=195;
+let people=new Map(),families=new Map(),components=[],fileLabel='',selected=null,activeComponent=0,mode='branch',includeAll=false;
+let personPositions=new Map(),worldW=1300,worldH=700,scale=1,offsetX=0,offsetY=0,visibleIds=new Set();
+const elStage=$('stage'),elWorld=$('world'),elCards=$('cards'),elLinks=$('links');
+function h(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function normalize(s){return String(s||'').normalize('NFKD').toLocaleLowerCase('ru').replace(/ё/g,'е')}
+function showError(message){let t=$('toast');t.textContent=String(message);t.classList.add('visible');clearTimeout(showError.timer);showError.timer=setTimeout(()=>t.classList.remove('visible'),6200)}
+function decodeGED(buffer){
+  const a = new Uint8Array(buffer);let str;
+  if(a.length>=2 && ((a[0]===0xff&&a[1]===0xfe)||(a[0]===0xfe&&a[1]===0xff))){str=new TextDecoder(a[0]===0xff?'utf-16le':'utf-16be').decode(a)}
+  else {
+    try{str=new TextDecoder('utf-8',{fatal:true}).decode(a)}
+    catch(e){str=new TextDecoder('windows-1251').decode(a)}
+  }
+  return str.replace(/^\uFEFF/,'');
+}
+function parseGEDCOM(text){
+  const persons=new Map(),fams=new Map();let node=null,level1='',level2='',lastNote=null;
+  const input=String(text).replace(/^\uFEFF/,'').split(/\r\n|\n|\r/);
+  for(const line of input){
+    const m=line.match(/^(\d+)\s+(?:(@[^\s@]+@)\s+)?([^\s]+)(?:\s+(.*))?$/);
+    if(!m)continue;
+    const lvl=Number(m[1]),ref=m[2]||'',tag=m[3].toUpperCase(),value=m[4]||'';
+    if(lvl===0){level1='';level2='';lastNote=null;node=null;
+      if(tag==='INDI'&&ref){node={id:ref,name:'',sex:'U',birth:'',death:'',notes:[],famc:[],fams:[],parents:new Set(),children:new Set(),spouses:new Set()};persons.set(ref,node)}
+      if(tag==='FAM'&&ref){node={id:ref,kind:'family',husb:null,wife:null,children:[],marriage:''};fams.set(ref,node)}
+      continue;
+    }
+    if(!node)continue;
+    if(lvl===1){level1=tag;level2='';lastNote=null;
+      if(node.kind==='family'){
+        if(tag==='HUSB')node.husb=value;
+        if(tag==='WIFE')node.wife=value;
+        if(tag==='CHIL'&&value)node.children.push(value);
+        if(tag==='MARR')node.marriage='';
+      }else{
+        if(tag==='NAME')node.name=value;
+        if(tag==='SEX')node.sex=value.toUpperCase();
+        if(tag==='FAMC'&&value)node.famc.push(value);
+        if(tag==='FAMS'&&value)node.fams.push(value);
+        if(tag==='NOTE'){node.notes.push(value);lastNote=node.notes.length-1}
+        if(tag==='BIRT'&&value)node.birth=value;
+        if(tag==='DEAT'&&value)node.death=value;
+      }
+    }else if(lvl===2){level2=tag;
+      if(node.kind==='family'&&level1==='MARR'&&tag==='DATE')node.marriage=value;
+      if(node.kind!=='family'){
+        if(level1==='BIRT'&&tag==='DATE')node.birth=value;
+        if(level1==='DEAT'&&tag==='DATE')node.death=value;
+        if(level1==='NOTE'&&(tag==='CONT'||tag==='CONC')&&lastNote!=null)node.notes[lastNote]+=(tag==='CONT'?'\n':'')+value;
+      }
+    }
+  }
+  // GEDCOM family pointers are explicit; no family connections are inferred from names.
+  for(const p of persons.values()){
+    const raw=p.name||p.id;const sm=raw.match(/\/([^/]*)\//);p.surname=sm?sm[1].trim():'';
+    p.given=raw.replace(/\/[^/]*\//g,' ').replace(/\s+/g,' ').trim();p.display=(p.surname+' '+p.given).trim()||p.id;
+  }
+  for(const f of fams.values()){
+    let ids=[f.husb,f.wife].filter(id=>persons.has(id));
+    for(const id of f.children){if(!persons.has(id))continue;for(const par of ids){persons.get(id).parents.add(par);persons.get(par).children.add(id)}}
+    for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+      persons.get(ids[i]).spouses.add(ids[j]);persons.get(ids[j]).spouses.add(ids[i]);
+    }
+  }
+  // Cross-check child pointers if the family's CHIL entry is missing.
+  for(const p of persons.values())for(const fid of p.famc){
+    const f=fams.get(fid);if(!f)continue;for(const id of [f.husb,f.wife])if(persons.has(id)){
+      p.parents.add(id);persons.get(id).children.add(p.id);
+    }
+  }
+  if(persons.size===0)throw new Error('В файле не найдены записи INDI. Это точно GEDCOM?');
+  return {persons,fams};
+}
+function buildComponents(){
+  components=[];const remain=new Set(people.keys());
+  while(remain.size){let start=remain.values().next().value,queue=[start],ids=[];remain.delete(start);
+    for(let i=0;i<queue.length;i++){const id=queue[i],p=people.get(id);ids.push(id);
+      for(const n of [...p.parents,...p.children,...p.spouses])if(remain.has(n)){remain.delete(n);queue.push(n)}
+    }
+    let freq=new Map();for(const id of ids){let name=people.get(id).surname;if(name)freq.set(name,(freq.get(name)||0)+1)}
+    let common=[...freq.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||'Без фамилии';
+    if(/(?:ов|ев|ин)а$/i.test(common))common=common.slice(0,-1);
+    if(/(?:ов|ев|ин)$/i.test(common))common+='ы';
+    components.push({ids:new Set(ids),initial:ids[0],label:common,count:ids.length});
+  }
+  components.sort((a,b)=>b.count-a.count);
+}
+const months={JAN:'января',FEB:'февраля',MAR:'марта',APR:'апреля',MAY:'мая',JUN:'июня',JUL:'июля',AUG:'августа',SEP:'сентября',OCT:'октября',NOV:'ноября',DEC:'декабря'};
+function dateRu(date){if(!date)return 'нет сведений';const s=String(date).trim().toUpperCase(),m=s.match(/^(?:(ABT|BEF|AFT|EST|CAL)\s+)?(?:(\d{1,2})\s+)?([A-Z]{3})?\s*(\d{3,4})?$/);
+  if(!m || !m[4])return date;
+  const prefix={ABT:'ок. ',BEF:'до ',AFT:'после ',EST:'предп. ',CAL:'вычисл. '}[m[1]]||'';
+  return prefix+(m[2]?Number(m[2])+' ':'')+(m[3]?(m[2]?months[m[3]]:(months[m[3]]||m[3]))+' ':'')+m[4];
+}
+function yr(s){return s?.match(/\b(\d{3,4})\b/)?.[1]||''}
+function lifespan(p){let b=yr(p.birth),d=yr(p.death);return b||d?`${b||'?'} — ${d||'н/д'}`:'Даты неизвестны'}
+function firstName(p){return p?.given?.split(/\s+/)[0]||'?'}
+function initial(p){return ((p?.given?.[0]||p?.surname?.[0]||'?')).toLocaleUpperCase('ru')}
+function loadText(txt,label){
+  const parsed=parseGEDCOM(txt);people=parsed.persons;families=parsed.fams;fileLabel=label||'Древо GEDCOM';buildComponents();
+  activeComponent=0;includeAll=false;mode='branch';$('showAll').checked=false;
+  selected=components[0]?.ids.has('@I1@')?'@I1@':components[0]?.initial||people.keys().next().value;
+  $('fileName').textContent=fileLabel;$('statPeople').textContent=people.size;$('statFamilies').textContent=families.size;$('statBranches').textContent=components.length;
+  $('welcome').style.display='none';$('searchInput').value='';renderBranches();renderSearch();renderProfile();renderModeButtons();renderTree(true);
+}
+function renderBranches(){let list=$('branchList');list.replaceChildren();components.forEach((comp,i)=>{
+  let b=document.createElement('button');b.className='branch-item'+(!includeAll&&i===activeComponent?' active':'');b.innerHTML=`<span class="branch-dot"></span><span class="branch-main">${h(comp.label)}${components.filter(x=>x.label===comp.label).length>1?' · '+(i+1):''}</span><span class="branch-count">${comp.count} чел.</span>`;
+  b.addEventListener('click',()=>{includeAll=false;$('showAll').checked=false;activeComponent=i;selected=comp.ids.has(selected)?selected:comp.initial;renderBranches();renderProfile();renderTree(true)});list.appendChild(b);
+})}
+function renderSearch(){const term=normalize($('searchInput').value.trim()),out=$('searchResults');out.replaceChildren();if(!term)return;
+  let matches=[...people.values()].filter(p=>normalize(p.display+' '+p.name+' '+p.birth+' '+p.death).includes(term)).slice(0,20);
+  if(!matches.length){out.innerHTML='<div class="empty-results">Ничего не найдено</div>';return}
+  for(const p of matches){const b=document.createElement('button');b.className='result';b.innerHTML=`<span class="initial">${h(initial(p))}</span><span class="result-text"><b>${h(p.display)}</b><small>${h(lifespan(p))}</small></span>`;b.addEventListener('click',()=>choosePerson(p.id,true));out.appendChild(b)}
+}
+function getPeople(ids){return [...ids].filter(id=>people.has(id)).map(id=>people.get(id))}
+function relationRows(ids){return getPeople(ids).sort((a,b)=>a.display.localeCompare(b.display,'ru')).map(p=>`<button class="relation" data-jump="${h(p.id)}"><span class="initial">${h(initial(p))}</span><span class="relation-text"><b>${h(p.display)}</b><small>${h(lifespan(p))}</small></span>→</button>`).join('')}
+function renderProfile(){let box=$('profile');const p=people.get(selected);if(!p){box.innerHTML='<div style="color:#879fa8">Нет выбранного человека</div>';return}
+  const rel=(label,ids)=>ids.length?`<div class="detail-section"><div class="detail-label">${label} (${ids.length})</div>${relationRows(ids)}</div>`:'';
+  box.innerHTML=`<div class="profile-head"><div class="eyebrow">${p.sex==='M'?'Мужчина':p.sex==='F'?'Женщина':'Пол не указан'} · ${h(p.id)}</div><h2>${h(p.display)}</h2><p>Рождение: ${h(dateRu(p.birth))}</p>${p.death?`<p>Смерть: ${h(dateRu(p.death))}</p>`:''}<div class="profile-row">${p.notes.length?'<span class="profile-flag">Есть примечания</span>':''}</div></div>`+
+    (p.notes.length?`<div class="detail-label" style="margin-top:16px">Примечания из источника</div>${p.notes.map(n=>`<div class="notes">${h(n)}</div>`).join('')}`:'')+
+    rel('Родители',[...p.parents])+rel('Супруги / партнёры',[...p.spouses])+rel('Дети',[...p.children]);
+  box.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>choosePerson(b.dataset.jump,true)));
+}
+function choosePerson(id,focus){if(!people.has(id))return;selected=id;
+  const idx=components.findIndex(c=>c.ids.has(id));if(idx>=0){activeComponent=idx;if(!includeAll)renderBranches()}
+  renderProfile();if(mode!=='branch'||!visibleIds.has(id)||(!includeAll&&idx>=0&&!visibleIds.has(id)))renderTree(true);else{renderSelection();if(focus)focusOn(id)}
+}
+function setMode(m){if(!['branch','near','ancestors','descendants'].includes(m))return;mode=m;renderModeButtons();renderTree(true)}
+function renderModeButtons(){document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('modeSelect').value=mode}
+function visibleNodes(){if(!people.size)return new Set();if(includeAll&&mode==='branch')return new Set(people.keys());
+  const comp=components[activeComponent],root=people.get(selected);if(!root)return new Set();
+  if(mode==='branch')return new Set(comp.ids);
+  if(mode==='near'){let vis=new Set([root.id]),front=[root.id];for(let depth=0;depth<2;depth++){
+    let next=[];for(const id of front){const p=people.get(id);for(const a of [...p.parents,...p.children,...p.spouses])if(!vis.has(a)){vis.add(a);next.push(a)}}front=next}
+    return vis;
+  }
+  const vis=new Set([root.id]),queue=[root.id];for(let i=0;i<queue.length;i++){
+    const p=people.get(queue[i]),rels=mode==='ancestors'?p.parents:p.children;
+    for(const id of rels)if(!vis.has(id)){vis.add(id);queue.push(id)}
+  }
+  if(mode==='descendants'){for(const id of [...vis])for(const spouse of people.get(id).spouses)vis.add(spouse)}
+  return vis;
+}
+function layoutSingle(ids){
+  let parents=new Map();for(const id of ids)parents.set(id,id);
+  function root(id){while(parents.get(id)!==id){parents.set(id,parents.get(parents.get(id)));id=parents.get(id)}return id}
+  function union(a,b){a=root(a);b=root(b);if(a!==b)parents.set(b,a)}
+  for(const f of families.values())if(f.husb&&f.wife&&ids.has(f.husb)&&ids.has(f.wife))union(f.husb,f.wife);
+  const unitMap=new Map();for(const id of ids){let r=root(id);if(!unitMap.has(r))unitMap.set(r,{id:r,members:[],parents:new Set(),children:new Set(),rank:0,x:0,width:0});unitMap.get(r).members.push(id)}
+  const units=[...unitMap.values()],lookup=new Map();for(const u of units){u.members.sort((a,b)=>{const aM=people.get(a)?.sex==='M'?0:1,bM=people.get(b)?.sex==='M'?0:1;return aM-bM||a.localeCompare(b)});u.width=W*u.members.length+H_GAP*(u.members.length-1);for(const m of u.members)lookup.set(m,u)}
+  for(const f of families.values()){
+    const pr=[f.husb,f.wife].filter(id=>lookup.has(id));
+    for(const ch of f.children)if(lookup.has(ch))for(const par of pr){const a=lookup.get(par),b=lookup.get(ch);if(a!==b){a.children.add(b.id);b.parents.add(a.id)}}
+  }
+  // Also respect explicit FAMC references, if a FAM record omits CHIL.
+  for(const id of ids)for(const par of people.get(id).parents){const a=lookup.get(par),b=lookup.get(id);if(a&&b&&a!==b){a.children.add(b.id);b.parents.add(a.id)}}
+  const byId=new Map(units.map(x=>[x.id,x]));
+  const incoming=new Map(units.map(u=>[u.id,u.parents.size]));let q=units.filter(u=>!u.parents.size),done=new Set();
+  for(let k=0;k<units.length;k++){
+    if(!q.length){let fall=units.find(u=>!done.has(u.id));if(!fall)break;q.push(fall)}
+    const u=q.shift();if(done.has(u.id))continue;done.add(u.id);
+    for(const child of u.children){let c=byId.get(child);c.rank=Math.max(c.rank,u.rank+1);incoming.set(child,incoming.get(child)-1);if(incoming.get(child)<=0)q.push(c)}
+  }
+  const ranks=[...new Set(units.map(u=>u.rank))].sort((a,b)=>a-b);const layers=new Map(ranks.map(r=>[r,units.filter(u=>u.rank===r)]));
+  const nameKey=u=>people.get(u.members[0])?.display||u.id;
+  for(const layer of layers.values())layer.sort((a,b)=>nameKey(a).localeCompare(nameKey(b),'ru'));
+  function bary(u,dir){const other=[...(dir==='down'?u.parents:u.children)].map(id=>byId.get(id)).filter(Boolean);return other.length?other.reduce((s,x)=>s+(x.order||0),0)/other.length:null}
+  for(let iter=0;iter<8;iter++){
+    for(let j=1;j<ranks.length;j++){let layer=layers.get(ranks[j]);for(let k=0;k<layer.length;k++)layer[k].order=k;
+      layer.sort((a,b)=>{let aa=bary(a,'down'),bb=bary(b,'down');return (aa??a.order)-(bb??b.order)||a.order-b.order});for(let k=0;k<layer.length;k++)layer[k].order=k}
+    for(let j=ranks.length-2;j>=0;j--){let layer=layers.get(ranks[j]);for(let k=0;k<layer.length;k++)layer[k].order=k;
+      layer.sort((a,b)=>{let aa=bary(a,'up'),bb=bary(b,'up');return (aa??a.order)-(bb??b.order)||a.order-b.order});for(let k=0;k<layer.length;k++)layer[k].order=k}
+  }
+  let maxWidth=0;const GAP=70;for(const layer of layers.values()){const w=layer.reduce((s,u)=>s+u.width+GAP,0)-GAP;maxWidth=Math.max(maxWidth,w)}
+  const position=new Map();let maxH=0;
+  for(const r of ranks){const layer=layers.get(r);let total=layer.reduce((s,u)=>s+u.width+GAP,0)-GAP;
+    let x=(maxWidth-total)/2;for(const u of layer){u.x=x;u.members.forEach((id,i)=>position.set(id,{x:x+i*(W+H_GAP),y:r*ROW}));x+=u.width+GAP}maxH=Math.max(maxH,r*ROW+H)}
+  return {positions:position,w:Math.max(300,maxWidth),h:Math.max(180,maxH)};
+}
+function layoutTree(ids){
+  if(!ids.size)return {positions:new Map(),w:800,h:500};
+  // Lay out disconnected groups with a visible gutter, never a fabricated link.
+  let remaining=new Set(ids),groups=[];
+  while(remaining.size){let first=remaining.values().next().value,queue=[first],group=new Set([first]);remaining.delete(first);
+    for(let i=0;i<queue.length;i++){const p=people.get(queue[i]);for(const n of [...p.parents,...p.children,...p.spouses])if(remaining.has(n)){remaining.delete(n);group.add(n);queue.push(n)}}
+    groups.push(group)
+  }
+  groups.sort((a,b)=>b.size-a.size);const parts=groups.map(layoutSingle),positions=new Map();
+  let dx=60,maxH=0;parts.forEach((part,index)=>{for(const [id,pos] of part.positions)positions.set(id,{x:pos.x+dx,y:pos.y+80});dx+=part.w+(index===parts.length-1?0:270);maxH=Math.max(maxH,part.h)});
+  return {positions,w:dx+60,h:maxH+160};
+}
+function path(x1,y1,x2,y2){return `M ${x1} ${y1} L ${x2} ${y2}`}
+function renderEdges(){let svg=[];const seen=new Set();
+  for(const f of families.values()){
+    let pr=[f.husb,f.wife].filter(id=>personPositions.has(id)),childIds=[...new Set(f.children.filter(id=>personPositions.has(id)))];
+    // Explicit FAMC links are shown even if family CHIL was omitted.
+    for(const p of people.values())if(p.famc.includes(f.id)&&personPositions.has(p.id)&&!childIds.includes(p.id))childIds.push(p.id);
+    if(!pr.length&&!childIds.length)continue;
+    const parPoints=pr.map(id=>({id,x:personPositions.get(id).x+W/2,y:personPositions.get(id).y+H}));
+    const kids=childIds.map(id=>({id,x:personPositions.get(id).x+W/2,y:personPositions.get(id).y}));
+    if(!parPoints.length)continue;
+    const emphasize=pr.includes(selected)||childIds.includes(selected);const cls=emphasize?'emphasis':'';
+    const pmax=Math.max(...parPoints.map(x=>x.y));
+    if(parPoints.length===2){const mx=(parPoints[0].x+parPoints[1].x)/2,py=pmax+26;
+      for(const p of parPoints)svg.push(`<path class="${emphasize?'emphasis':'marriage'}" d="${path(p.x,p.y,p.x,py)}"/>`);
+      svg.push(`<path class="${emphasize?'emphasis':'marriage'}" d="${path(parPoints[0].x,py,parPoints[1].x,py)}"/>`);
+    }
+    if(kids.length){let px=parPoints.reduce((a,b)=>a+b.x,0)/parPoints.length,py=pmax+(parPoints.length===2?26:0),childY=Math.min(...kids.map(x=>x.y)),kidBusY=childY-33;
+      if(parPoints.length===1){py=pmax+22;svg.push(`<path class="${cls}" d="${path(px,pmax,px,py)}"/>`)}
+      if(kidBusY>py){svg.push(`<path class="${cls}" d="${path(px,py,px,kidBusY)}"/>`)}
+      let allX=[px,...kids.map(k=>k.x)];svg.push(`<path class="${cls}" d="${path(Math.min(...allX),kidBusY,Math.max(...allX),kidBusY)}"/>`);
+      for(const k of kids){const key=f.id+'|'+k.id;if(seen.has(key))continue;seen.add(key);svg.push(`<path class="${cls}" d="${path(k.x,kidBusY,k.x,k.y)}"/>`)}
+    }
+  }
+  elLinks.setAttribute('width',worldW);elLinks.setAttribute('height',worldH);elLinks.setAttribute('viewBox',`0 0 ${worldW} ${worldH}`);elLinks.innerHTML=svg.join('');
+}
+function renderSelection(){for(const card of elCards.children)card.classList.toggle('selected',card.dataset.id===selected);renderEdges()}
+function renderTree(fit=false){if(!people.size)return;
+  visibleIds=visibleNodes();const l=layoutTree(visibleIds);personPositions=l.positions;worldW=l.w;worldH=l.h;
+  elWorld.style.width=worldW+'px';elWorld.style.height=worldH+'px';
+  let html=[];for(const [id,pos] of personPositions){const p=people.get(id);html.push(`<div class="person-card ${id===selected?'selected':''}" data-id="${h(id)}" style="left:${pos.x}px;top:${pos.y}px"><div class="card-line"><span class="sex-pill ${p.sex==='F'?'f':p.sex==='M'?'m':'u'}">${p.sex==='F'?'♀ Женщина':p.sex==='M'?'♂ Мужчина':'◇ Не указано'}</span><span class="person-ref">${h(id)}</span></div><div class="card-name">${h(p.display)}</div><div class="card-dates">${h(lifespan(p))}</div></div>`)}
+  elCards.innerHTML=html.join('');renderEdges();
+  const title=includeAll&&mode==='branch'?'Все родственные ветви':mode==='branch'?'Ветвь: '+(components[activeComponent]?.label||'семья'):mode==='near'?'Близкие родственники':mode==='ancestors'?'Предки: '+(people.get(selected)?.display||''): 'Потомки: '+(people.get(selected)?.display||'');
+  $('viewTitle').textContent=title;$('hint').textContent=`${visibleIds.size} из ${people.size} человек · Колёсико — масштаб · Перетаскивание — перемещение`;
+  if(fit)fitView();else applyTransform();
+}
+function applyTransform(){elWorld.style.zoom=String(scale);elWorld.style.left=`${offsetX/scale}px`;elWorld.style.top=`${offsetY/scale}px`;$('zoomLabel').textContent=Math.round(scale*100)+'%'}
+function fitView(){const rect=elStage.getBoundingClientRect();const pad=70;scale=Math.max(.16,Math.min(1.2,Math.min((rect.width-pad)/worldW,(rect.height-pad)/worldH)));offsetX=(rect.width-worldW*scale)/2;offsetY=(rect.height-worldH*scale)/2;applyTransform()}
+function focusOn(id){const pos=personPositions.get(id);if(!pos){renderTree(true);return}const r=elStage.getBoundingClientRect();scale=Math.max(.64,Math.min(scale,1.15));offsetX=r.width/2-(pos.x+W/2)*scale;offsetY=r.height/2-(pos.y+H/2)*scale;applyTransform()}
+function zoomBy(delta,x,y){const r=elStage.getBoundingClientRect(),xx=x??r.width/2,yy=y??r.height/2,newScale=Math.max(.12,Math.min(2.7,scale*delta));offsetX=xx-(xx-offsetX)*newScale/scale;offsetY=yy-(yy-offsetY)*newScale/scale;scale=newScale;applyTransform()}
+let dragging=false,lastX=0,lastY=0,dragged=false;
+elStage.addEventListener('pointerdown',ev=>{if(ev.button!==0||ev.target.closest('button,.person-card'))return;dragging=true;dragged=false;lastX=ev.clientX;lastY=ev.clientY;elStage.classList.add('dragging');elStage.setPointerCapture(ev.pointerId)});
+elStage.addEventListener('pointermove',ev=>{if(!dragging)return;let dx=ev.clientX-lastX,dy=ev.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>1)dragged=true;lastX=ev.clientX;lastY=ev.clientY;offsetX+=dx;offsetY+=dy;applyTransform()});
+elStage.addEventListener('pointerup',()=>{dragging=false;elStage.classList.remove('dragging')});
+elStage.addEventListener('pointercancel',()=>{dragging=false;elStage.classList.remove('dragging')});
+elStage.addEventListener('wheel',ev=>{if(!people.size)return;ev.preventDefault();const r=elStage.getBoundingClientRect();zoomBy(Math.exp(-ev.deltaY*.00115),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+elCards.addEventListener('click',ev=>{const el=ev.target.closest('.person-card');if(el)choosePerson(el.dataset.id,false)});
+$('zoomIn').addEventListener('click',()=>zoomBy(1.25));$('zoomOut').addEventListener('click',()=>zoomBy(.8));$('fitButton').addEventListener('click',fitView);$('focusButton').addEventListener('click',()=>focusOn(selected));
+$('searchInput').addEventListener('input',renderSearch);document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));$('modeSelect').addEventListener('change',e=>setMode(e.target.value));
+$('showAll').addEventListener('change',e=>{includeAll=e.target.checked;mode='branch';renderModeButtons();renderBranches();renderTree(true)});
+$('openFile').addEventListener('click',()=>$('fileInput').click());$('welcomeOpen').addEventListener('click',()=>$('fileInput').click());
+async function openFile(file){if(!file)return;try{const ab=await file.arrayBuffer(),text=decodeGED(ab);loadText(text,file.name)}catch(err){showError('Ошибка открытия файла: '+err.message)}}
+$('fileInput').addEventListener('change',e=>{openFile(e.target.files?.[0]);e.target.value=''})
+let dragDepth=0;document.addEventListener('dragenter',e=>{e.preventDefault();dragDepth++;$('dropOverlay').classList.add('visible')});document.addEventListener('dragleave',e=>{e.preventDefault();dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)$('dropOverlay').classList.remove('visible')});document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();dragDepth=0;$('dropOverlay').classList.remove('visible');openFile(e.dataTransfer?.files?.[0])});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')){if(e.key==='Escape')e.target.blur();return}if(e.key==='/'){e.preventDefault();$('searchInput').focus()}else if(e.key==='f'||e.key==='F')fitView();else if(e.key==='+'||e.key==='=')zoomBy(1.2);else if(e.key==='-')zoomBy(.8)});
+window.addEventListener('resize',()=>{if(people.size)fitView()});
+if(EMBEDDED_GEDCOM_BASE64!=='__GEDCOM_BASE64__'&&EMBEDDED_GEDCOM_BASE64.length){
+  try{let raw=atob(EMBEDDED_GEDCOM_BASE64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);loadText(decodeGED(bytes.buffer),EMBEDDED_FILENAME_BASE64!=='__GEDCOM_FILENAME_B64__'?new TextDecoder('utf-8').decode(Uint8Array.from(atob(EMBEDDED_FILENAME_BASE64),c=>c.charCodeAt(0))):'Файл GEDCOM')}
+  catch(e){showError('Не удалось прочитать встроенный файл: '+e.message)}
+}
+</script>
+</body>
+</html>

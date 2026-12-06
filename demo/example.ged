@@ -1,0 +1,65 @@
+0 HEAD
+1 SOUR PortfolioDemo
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Арсений /Примеров/
+1 SEX M
+1 BIRT
+2 DATE 1930
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Вера /Примерова/
+1 SEX F
+1 BIRT
+2 DATE 1933
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Алексей /Примеров/
+1 SEX M
+1 BIRT
+2 DATE 1958
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Инна /Демонова/
+1 SEX F
+1 BIRT
+2 DATE 1960
+1 FAMS @F2@
+0 @I5@ INDI
+1 NAME Елена /Примерова/
+1 SEX F
+1 BIRT
+2 DATE 1988
+1 FAMC @F2@
+0 @I6@ INDI
+1 NAME Тимур /Примеров/
+1 SEX M
+1 BIRT
+2 DATE 1990
+1 FAMC @F2@
+0 @I7@ INDI
+1 NAME Майя /Примерова/
+1 SEX F
+1 BIRT
+2 DATE 1965
+1 FAMC @F1@
+0 @I8@ INDI
+1 NAME Илья /Образцов/
+1 SEX M
+1 BIRT
+2 DATE 1970
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 CHIL @I7@
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I4@
+1 CHIL @I5@
+1 CHIL @I6@
+0 TRLR
