@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>По папкам · Видзанін</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="view.js"></script>
+</head>
+<body>
+  <a class="skip sr-only" href="#main">К содержанию</a>
+  <header class="directory-top">
+    <div class="wrap"><a class="wordmark" href="./">Видзанін</a><nav aria-label="Переходы"><a href="?find=1">Все файлы</a><a href="/experiments/">К сравнению</a></nav></div>
+  </header>
+  <main id="main">
+    <div class="directory-lead">
+      <div class="wrap directory-banner"><h1>По папкам<span aria-hidden="true">/</span></h1>
+        <p>Верхние папки в структуре архива FU-Lab. Выбери папку или ищи сразу во всём каталоге.</p>
+      </div>
+    </div>
+    <div class="wrap directory">
+      <aside class="directory-side">
+        <form id="search" role="search" data-filters="section format sort">
+      <label class="sr-only" for="query">Поиск по каталогу</label>
+      <div class="search-line"><input id="query" name="q" type="search" maxlength="160" placeholder="Поиск по имени или пути"><button type="submit">Найти</button></div>
+      <div id="filters" class="fields"></div>
+    </form>
+        <nav aria-label="Основные папки" id="folder-nav"></nav>
+      </aside>
+      <div class="directory-main">
+        <p id="startup" role="status">Загружаем каталог…</p>
+        <section id="home" aria-labelledby="folder-title"><h2 id="folder-title">Верхний уровень</h2><div id="folder-map"></div></section>
+        <section id="catalog" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading"></h2>
+      <div class="result-meta"><p id="status" role="status"></p><a href="?find=1">Сбросить</a></div>
+      <div id="matches"></div>
+      <nav id="pager" aria-label="Страницы выдачи"></nav>
+    </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer wrap"><p>Независимый поисковый интерфейс. Сканы и оригиналы находятся в <a href="http://vidzanin.komikyv.com/">архиве FU-Lab</a>.</p><span id="snapshot"></span></footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+
+.env*
+!.env.example
+.dev.vars*
+.venv/
+__pycache__/
+node_modules/
+*.sqlite*
+*.db
+*.log
+*.session*
+*.exe
+raw/
+data/
+output/

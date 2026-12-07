@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Локальный каталог файлового архива FU-Lab «Видзанін»">
+  <title>Видзанін — цифровой архив</title>
+  <link rel="icon" type="image/svg+xml" href="/icons.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/strings.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">К содержанию</a>
+  <header class="masthead">
+    <div class="frame header-inner">
+      <a class="brand" href="#home">
+        <svg aria-hidden="true"><use href="/icons.svg#logo"></use></svg>
+        <span>Видзанін</span>
+      </a>
+      <nav id="nav" aria-label="Разделы"></nav>
+      <div class="settings">
+        <select id="language" aria-label="Язык интерфейса">
+          <option value="ru">Рус</option>
+          <option value="kpv">Коми</option>
+          <option value="en">Eng</option>
+        </select>
+        <button id="theme" class="icon-button" type="button" aria-label="Тёмная тема"></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="frame" tabindex="-1">
+    <p class="state" role="status">Загружаем каталог…</p>
+    <noscript>Для поиска и просмотра каталога нужен JavaScript.</noscript>
+  </main>
+  <footer class="footer"><div class="frame" id="footer"></div></footer>
+</body>
+</html>

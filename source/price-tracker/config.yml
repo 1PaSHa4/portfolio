@@ -1,0 +1,157 @@
+{
+  "data": {
+    "database": "data/price_history.sqlite",
+    "output_excel": "output/pc_price_tracker_generated.xlsx"
+  },
+  "request": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) PCPriceTracker/0.1 Safari/537.36",
+    "timeout_seconds": 20,
+    "delay_seconds": 2.0,
+    "retry_on_429": true,
+    "retry_429_default_seconds": 30,
+    "retry_429_max_seconds": 90
+  },
+  "region": {
+    "country": "RU",
+    "city": "Екатеринбург",
+    "currency": "RUB",
+    "wildberries_dest": "-1257786",
+    "dns_city": "ekaterinburg"
+  },
+  "limits": {
+    "results_per_store": 8
+  },
+  "browser": {
+    "headless": false,
+    "profile_dir": "data/browser_profile",
+    "navigation_timeout_seconds": 45,
+    "page_pause_seconds": 2.0,
+    "scroll_steps": 5,
+    "scroll_pause_seconds": 1.0,
+    "human_check_seconds": 90
+  },
+  "global_exclude": [
+    "ноутбук",
+    "laptop",
+    "mobile",
+    "б/у",
+    "уценка",
+    "уцененный",
+    "аксессуар",
+    "крепление",
+    "держатель",
+    "водоблок",
+    "waterblock",
+    "пустая коробка",
+    "коробка от",
+    "наклейка",
+    "стикер",
+    "услуга",
+    "ремонт",
+    "гарантия",
+    "страховка"
+  ],
+  "vendors": [
+    "MSI",
+    "ASUS",
+    "Gigabyte",
+    "Palit",
+    "KFA2",
+    "Zotac",
+    "Inno3D",
+    "PNY",
+    "Gainward",
+    "Colorful",
+    "Manli",
+    "AFOX",
+    "Sapphire",
+    "PowerColor",
+    "Intel",
+    "AMD"
+  ],
+  "stores": [
+    {
+      "id": "dns",
+      "name": "DNS",
+      "enabled": true,
+      "base_url": "https://www.dns-shop.ru",
+      "max_results": 8,
+      "delay_seconds": 2.5,
+      "region": "ekaterinburg"
+    },
+    {
+      "id": "wildberries",
+      "name": "Wildberries",
+      "enabled": true,
+      "base_url": "https://www.wildberries.ru",
+      "max_results": 8,
+      "delay_seconds": 1.5,
+      "dest": "-1257786"
+    },
+    {
+      "id": "ozon",
+      "name": "Ozon",
+      "enabled": true,
+      "base_url": "https://www.ozon.ru",
+      "max_results": 8,
+      "delay_seconds": 2.5
+    }
+  ],
+  "groups": [
+    {
+      "id": "GPU_5070TI",
+      "display_name": "GeForce RTX 5070 Ti",
+      "category": "GPU",
+      "target_price": 95000,
+      "aliases": ["RTX 5070 Ti", "GeForce RTX 5070 Ti", "5070 Ti", "5070Ti"],
+      "include_regex": "\\b5070\\s*ti\\b|\\b5070ti\\b",
+      "include_all": [],
+      "include_any": [],
+      "exclude": []
+    },
+    {
+      "id": "GPU_5080",
+      "display_name": "GeForce RTX 5080",
+      "category": "GPU",
+      "target_price": 145000,
+      "aliases": ["RTX 5080", "GeForce RTX 5080", "5080"],
+      "include_regex": "\\b5080\\b",
+      "include_all": [],
+      "include_any": [],
+      "exclude": []
+    },
+    {
+      "id": "CPU_14600KF",
+      "display_name": "Intel Core i5-14600KF",
+      "category": "CPU",
+      "target_price": 23000,
+      "aliases": ["Intel Core i5-14600KF", "i5-14600KF", "14600KF"],
+      "include_regex": "\\b(?:i5\\s*)?14600\\s*kf\\b|\\bi5\\s*-?\\s*14600kf\\b",
+      "include_all": [],
+      "include_any": [],
+      "exclude": []
+    },
+    {
+      "id": "CPU_7800X3D",
+      "display_name": "AMD Ryzen 7 7800X3D",
+      "category": "CPU",
+      "target_price": 36000,
+      "aliases": ["AMD Ryzen 7 7800X3D", "Ryzen 7 7800X3D", "7800X3D"],
+      "include_regex": "\\b7800\\s*x3d\\b|\\b7800x3d\\b",
+      "include_all": [],
+      "include_any": [],
+      "exclude": []
+    },
+    {
+      "id": "CPU_9800X3D",
+      "display_name": "AMD Ryzen 7 9800X3D",
+      "category": "CPU",
+      "target_price": 52000,
+      "aliases": ["AMD Ryzen 7 9800X3D", "Ryzen 7 9800X3D", "9800X3D"],
+      "include_regex": "\\b9800\\s*x3d\\b|\\b9800x3d\\b",
+      "include_all": [],
+      "include_any": [],
+      "exclude": []
+    }
+  ]
+}

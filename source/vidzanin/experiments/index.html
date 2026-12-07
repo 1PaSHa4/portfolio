@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Видзанін · Сравнение интерфейсов</title>
+  <link rel="stylesheet" href="/experiments/style.css">
+  <script src="/experiments/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/experiments/">Видзанін<span>.</span></a>
+      <a class="current-site" href="/" target="_blank" rel="noopener">Рабочая версия <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Сравнение интерфейсов</h1>
+        <p id="snapshot">Локальный каталог Видзанін</p>
+      </div>
+      <div class="views" role="group" aria-label="Режим сравнения">
+        <button type="button" data-view="both" aria-pressed="true" aria-controls="gallery desk">Рядом</button>
+        <button type="button" data-view="gallery" aria-pressed="false" aria-controls="gallery">Витрина</button>
+        <button type="button" data-view="desk" aria-pressed="false" aria-controls="desk">Картотека</button>
+      </div>
+    </section>
+    <form class="filters" id="filters" role="search" aria-label="Общий поиск по каталогу">
+      <div class="field search">
+        <label for="query">Поиск по обоим прототипам</label>
+        <input type="search" id="query" name="q" maxlength="160" placeholder="Например, Кывбуръяс">
+      </div>
+      <button class="primary" type="submit">Найти</button>
+      <div class="field">
+        <label for="collection">Коллекция</label>
+        <select id="collection" name="collection"><option value="">Все коллекции</option></select>
+      </div>
+      <div class="field">
+        <label for="format">Формат</label>
+        <select id="format" name="format"><option value="">Все форматы</option></select>
+      </div>
+      <div class="field">
+        <label for="sort">Порядок</label>
+        <select id="sort" name="sort">
+          <option value="">По совпадению</option>
+          <option value="title">По имени</option>
+          <option value="recent">По изменению файла</option>
+        </select>
+      </div>
+      <button class="reset" id="reset-filters" type="button" disabled>Сбросить</button>
+    </form>
+    <div class="result-tools">
+      <p class="status" id="status" role="status">Загружаем каталог…</p>
+      <nav class="pagination" id="pagination" aria-label="Страницы каталога" hidden>
+        <button id="previous" type="button" aria-label="Предыдущая страница">←</button>
+        <span id="page-number"></span>
+        <button id="next" type="button" aria-label="Следующая страница">→</button>
+      </nav>
+    </div>
+    <div class="comparison" data-view="both" id="comparison" aria-busy="true">
+      <section class="panel gallery" id="gallery" aria-labelledby="gallery-title">
+        <header class="panel-heading">
+          <h2 id="gallery-title">Витрина</h2>
+          <p>Архивные обложки и первые страницы</p>
+        </header>
+        <div class="panel-results" tabindex="0" role="region" aria-label="Результаты витрины">
+          <ul class="gallery-grid" id="gallery-results"></ul>
+        </div>
+      </section>
+      <section class="panel desk" id="desk" aria-labelledby="desk-title">
+        <header class="panel-heading">
+          <h2 id="desk-title">Картотека</h2>
+          <p>Компактный список с метаданными</p>
+        </header>
+        <div class="record-head" aria-hidden="true"><span>Запись</span><span>Формат</span><span>Размер</span></div>
+        <div class="panel-results" tabindex="0" role="region" aria-label="Результаты картотеки">
+          <ul class="records" id="desk-results"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <form method="dialog" class="dialog-close">
+      <button aria-label="Закрыть карточку" autofocus>×</button>
+    </form>
+    <h2 id="detail-title">Карточка файла</h2>
+    <p id="detail-status" role="status"></p>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>

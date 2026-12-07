@@ -15,3 +15,11 @@
 **Мой вклад.** Определил источники и единицы учёта, поставил требования к воспроизводимости и явной фиксации пропусков, организовал хранение и дальнейшее использование. Извлечение, нормализация и упаковка выполнены с ИИ.
 
 [Коми гижӧд](https://komikyv.org/) · [Описание API Fenno-Ugrica](https://www.kiwi.fi/spaces/Datacatalog/pages/86975653/Fenno-Ugrica%2BOAI-PMH)
+
+## Опубликованные исходники
+
+- [Komi Gizhöd — catalog inventory](../source/komi-gizhod/)
+- [Fenno-Ugrica — OAI-PMH inventory](../source/fenno-ugrica/)
+- [Komi Tödanin — MediaWiki inventory](../source/komi-todanin/)
+
+Снимки исходников не включают оригинальные базы, библиотечные материалы и бинарные ресурсы; ограничения указаны в README каждого проекта.

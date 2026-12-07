@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Опись · Видзанін</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="view.js"></script>
+</head>
+<body>
+  <a class="skip sr-only" href="#main">К содержанию</a>
+  <header class="rail-top">
+    <div class="wrap"><a class="wordmark" href="./">Видзанін</a><a href="?find=1">Все записи</a><a href="/experiments/">К сравнению</a></div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="ledger-header"><h1>Опись</h1><p>Локальный указатель файлов архива FU-Lab</p></div>
+    <div class="ledger">
+      <aside class="ledger-tools">
+        <form id="search" role="search" data-filters="collection section format sort" data-home-filters>
+      <label class="sr-only" for="query">Поиск по каталогу</label>
+      <div class="search-line"><input id="query" name="q" type="search" maxlength="160" placeholder="Название, имя файла или путь"><button type="submit">Найти</button></div>
+      <div id="filters" class="fields"></div>
+    </form>
+        <nav aria-label="Коллекции" id="ledger-collections"></nav>
+      </aside>
+      <div class="ledger-main">
+        <p id="startup" role="status">Загружаем каталог…</p>
+        <section id="home" aria-labelledby="ledger-sample"><h2 id="ledger-sample">Записи со сверенными названиями</h2><div id="ledger-examples"></div></section>
+        <section id="catalog" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading"></h2>
+      <div class="result-meta"><p id="status" role="status"></p><a href="?find=1">Сбросить</a></div>
+      <div id="matches"></div>
+      <nav id="pager" aria-label="Страницы выдачи"></nav>
+    </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer wrap"><p>Независимый поисковый интерфейс. Сканы и оригиналы находятся в <a href="http://vidzanin.komikyv.com/">архиве FU-Lab</a>.</p><span id="snapshot"></span></footer>
+</body>
+</html>

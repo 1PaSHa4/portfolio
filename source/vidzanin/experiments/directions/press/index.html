@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Красная полоса · Видзанін</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="view.js"></script>
+</head>
+<body>
+  <a class="skip sr-only" href="#main">К содержанию</a>
+  <header class="folio wrap">
+    <a href="/experiments/">К сравнению</a><a href="?find=1">Каталог</a>
+  </header>
+  <main class="wrap" id="main">
+    <div class="masthead">
+      <h1><a href="./">Видзанін</a></h1>
+      <p>Периодика, книги и другие материалы архива коми культуры</p>
+    </div>
+    <form id="search" role="search" data-filters="collection format sort">
+      <label class="sr-only" for="query">Поиск по каталогу</label>
+      <div class="search-line"><input id="query" name="q" type="search" maxlength="160" placeholder="Например, Гӧрд Печӧра"><button type="submit">Найти</button></div>
+      <div id="filters" class="fields"></div>
+    </form>
+    <p id="startup" role="status">Загружаем каталог…</p>
+    <section class="front" id="home" aria-label="Первая полоса">
+      <article class="feature" id="feature"></article>
+      <div class="press-list">
+        <h2>Читать по фондам</h2>
+        <div id="press-collections"></div>
+        <h2>Издания со сканами</h2>
+        <div id="press-editions"></div>
+      </div>
+    </section>
+    <section id="catalog" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading"></h2>
+      <div class="result-meta"><p id="status" role="status"></p><a href="?find=1">Очистить фильтры</a></div>
+      <div id="matches"></div>
+      <nav id="pager" aria-label="Страницы выдачи"></nav>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><p>Независимый поисковый интерфейс. Сканы и оригиналы находятся в <a href="http://vidzanin.komikyv.com/">архиве FU-Lab</a>.</p><span id="snapshot"></span></footer>
+</body>
+</html>
