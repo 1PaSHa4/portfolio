@@ -1,0 +1,22 @@
+{
+  "name": "mcp-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.4.0",
+    "diff": "9.0.0",
+    "@mtcute/web": "0.32.8",
+    "@mtcute/wasm": "0.32.8"
+  },
+  "overrides": {
+    "@mtcute/wasm": "0.32.8"
+  }
+}

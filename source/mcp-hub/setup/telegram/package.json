@@ -1,0 +1,13 @@
+{
+  "name": "privhub-telegram-local-setup",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mtcute/web": "0.32.8",
+    "@mtcute/wasm": "0.32.8",
+    "qrcode-terminal": "0.12.0"
+  },
+  "overrides": {
+    "@mtcute/wasm": "0.32.8"
+  }
+}

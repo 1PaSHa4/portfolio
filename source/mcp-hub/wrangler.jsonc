@@ -1,0 +1,43 @@
+{
+  "name": "personal-mcp-hub",
+  "main": "index.js",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": true,
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+    }
+  ],
+  "preview_urls": false,
+  "keep_vars": true,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "WIKI_DRAFTS",
+        "class_name": "WikiDrafts"
+      },
+      {
+        "name": "TELEGRAM_ACCOUNTS",
+        "class_name": "TelegramAccounts"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "wiki-drafts-v1",
+      "new_sqlite_classes": [
+        "WikiDrafts"
+      ]
+    },
+    {
+      "tag": "telegram-accounts-v1",
+      "new_sqlite_classes": [
+        "TelegramAccounts"
+      ]
+    }
+  ]
+}
